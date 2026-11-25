@@ -81,7 +81,7 @@ void SuperAdminMenu()
 		std::wcout << L"4 - Списать товары\n";
 		std::wcout << L"5 - Изменить цены\n";
 		std::wcout << L"6 - Редактировать склад\n";
-		std::wcout << L"7 - Редактированике сотрудников\n";
+		std::wcout << L"7 - Редактирование сотрудников\n";
 		std::wcout << L"8 - Отчет о прибыли\n";
 		std::wcout << L"0 - Выход\n";
 		Getline(choose);
@@ -94,15 +94,15 @@ void SuperAdminMenu()
 		{
 			ShowStorage();
 		}
-		else if (choose == L"3")
+		else if (choose == L"3" && sizeSt > 0)
 		{
 			AddProduct();
 		}
-		else if (choose == L"4")
+		else if (choose == L"4" && sizeSt > 0)
 		{
 			RemoveProduct();
 		}
-		else if (choose == L"5")
+		else if (choose == L"5" && sizeSt > 0)
 		{
 			ChangePrice();
 		}
@@ -112,7 +112,7 @@ void SuperAdminMenu()
 		}
 		else if (choose == L"7")
 		{
-			ChangeProductName();
+
 		}
 		else if (choose == L"8")
 		{

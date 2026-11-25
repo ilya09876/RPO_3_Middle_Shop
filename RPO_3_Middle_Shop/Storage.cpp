@@ -409,17 +409,17 @@ void ChangeStorage()
 		{
 			AddNewProduct();
 		}
-		else if (choose == L"2")
+		else if (choose == L"2" && sizeSt > 0)
 		{
-
+			ChangeProductName();
 		}
-		else if (choose == L"3")
+		else if (choose == L"3" && sizeSt > 0)
 		{
-
+			DeleteProduct();
 		}
 		else if (choose == L"4")
 		{
-
+			ChangeStorageLimits();
 		}
 		else if (choose == L"0")
 		{
@@ -676,14 +676,54 @@ void DeleteProduct()
 			}
 			else
 			{
-				std::wcout << L"Подтвердите удаление товара: " << nameArr[id] << L"\n" << L"Введите пароль Супер Администратора: ";
+				std::wcout << L"Подтвердите удаление товара: " << nameArr[id] << L"\nВведите пароль Супер Администратора: ";
 				Getline(pass);
 
 				if (pass == passArr[0])
 				{
+					std::wcout << L"Удаление товара";
+					for (size_t i = 0; i < 5; i++)
+					{
+						Sleep(500);
+						std::wcout << L" .";
+					}
+					Sleep(500);
 
+					currentStorageSize -= countArr[id];
+					ArrDeleteByIndex(idArr, sizeSt, id);
+					ArrDeleteByIndex(nameArr, sizeSt, id);
+					ArrDeleteByIndex(countArr, sizeSt, id);
+					ArrDeleteByIndex(priceArr, sizeSt, id);
+					sizeSt--;
+
+					// :)
+
+					for (size_t i = id; i < sizeSt; i++)
+					{
+						idArr[i] = i + 1;
+					}
+
+					std::wcout << L"\n\nТовар успешно удален\n\n";
+					system("pause");
+					if (sizeSt < 1)
+					{
+						std::wcout << L"Склад пуст!\n\n";
+						system("pause");
+						return;
+					}
+					continue;
+				}
+				else
+				{
+					Err();
 				}
 			}
 		}
 	}
+}
+
+void ChangeStorageLimits()
+{
+	std::wcout << L"\n\nВ процессе разработки\n\n";
+	system("pause");
 }
