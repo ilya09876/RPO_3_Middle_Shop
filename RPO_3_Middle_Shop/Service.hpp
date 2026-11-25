@@ -5,6 +5,7 @@
 #include <string>
 #include <Windows.h>
 #include <iomanip>
+#include <cwctype>
 
 void Getline(std::wstring& str);
 bool IsNumber(const std::wstring& str);

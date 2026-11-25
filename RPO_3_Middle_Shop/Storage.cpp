@@ -130,6 +130,38 @@ void ShowStorage(int mode)
 		std::wcout << L"\n\n";
 		system("pause");
 	}
+
+	else if (mode == 4)
+	{
+		system("cls");
+
+		std::wcout << L"Переименование \"Петы\"\n\n";
+
+		std::wcout << L"ID\t" << L"Название товара\t\t\t\t" << L"\n\n";
+
+		for (size_t i = 0; i < sizeSt; i++)
+		{
+			std::wcout << idArr[i] << L"\t" << std::left << std::setw(40) << nameArr[i] << L"\t";
+		}
+		std::wcout << L"\n\n";
+		system("pause");
+	}
+
+	else if (mode == 5)
+	{
+		system("cls");
+
+		std::wcout << L"Удаление \"Петы\"\n\n";
+
+		std::wcout << L"ID\t" << L"Название товара\t\t\t\t" << L"\n\n";
+
+		for (size_t i = 0; i < sizeSt; i++)
+		{
+			std::wcout << idArr[i] << L"\t" << std::left << std::setw(40) << nameArr[i] << L"\t";
+		}
+		std::wcout << L"\n\n";
+		system("pause");
+	}
 }
 
 void AddProduct()
@@ -536,6 +568,121 @@ void AddNewProduct()
 			else
 			{
 				Err();
+			}
+		}
+	}
+}
+
+void ChangeProductName()
+{
+	std::wstring chooseId, chooseName, choose;
+
+	while (true)
+	{
+		ShowStorage(4);
+
+		std::wcout << L"Введите ID товара или \"exit\" для выхода: ";
+		Getline(chooseId);
+
+		if (chooseId == L"exit" || chooseId == L"Exit")
+		{
+			std::wcout << L"Завершение операции переименования товаров\n\n";
+			system("pause");
+			return;
+		}
+		else if (IsNumber(chooseId))
+		{
+			int id = std::stoi(chooseId) - 1;
+
+			if (id < 0 || id > sizeSt - 1)
+			{
+				Err();
+			}
+			else
+			{
+				std::wcout << L"Введите новое название товара: ";
+				Getline(chooseName);
+				
+				if (chooseName.size() > 40 || chooseName.size() < 2)
+				{
+					std::wcout << L"Ошибка длины названия товара\nДопустимое значение от 2 до 40 символов\n\n";
+					system("pause");
+				}
+
+				if (!IsNotSame(chooseName, nameArr, sizeSt))
+				{
+					std::wcout << L"Данный товар уже есть на складе\n\n";
+				}
+
+				else
+				{
+					while (true)
+					{
+						system("cls");
+						std::wcout << nameArr[id] << L"\t" << nameArr[id] << L"-----> " << chooseName << L"\n\n";
+						std::wcout << L"Подтвердить?\n1 - Да\n2 - Нет\n\nВвод: ";
+						Getline(choose);
+
+						if (choose == L"1")
+						{
+							std::wcout << L"Товар успешно переименован\n\n";
+							nameArr[id] = chooseName;
+							system("pause");
+							break;
+						}
+
+						else if (choose == L"2")
+						{
+							std::wcout << L"Отмена переименования товара: " << nameArr[id] << L"\n";
+							system("pause");
+							break;
+						}
+
+						else
+						{
+							Err();
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+void DeleteProduct()
+{
+	std::wstring chooseId, pass;
+
+	while (true)
+	{
+		ShowStorage(5);
+
+		std::wcout << L"Введите ID товара или \"exit\" для выхода: ";
+		Getline(chooseId);
+
+		if (chooseId == L"exit" || chooseId == L"Exit")
+		{
+			std::wcout << L"Завершение операции удаления товаров\n\n";
+			system("pause");
+			return;
+		}
+		else if (IsNumber(chooseId))
+		{
+			int id = std::stoi(chooseId) - 1;
+
+			if (id < 0 || id > sizeSt - 1)
+			{
+				Err();
+			}
+			else
+			{
+				std::wcout << L"Подтвердите удаление товара: " << nameArr[id] << L"\n" << L"Введите пароль Супер Администратора: ";
+				Getline(pass);
+
+				if (pass == passArr[0])
+				{
+
+				}
 			}
 		}
 	}
