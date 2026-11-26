@@ -86,11 +86,11 @@ void SuperAdminMenu()
 		std::wcout << L"0 - Выход\n";
 		Getline(choose);
 
-		if (choose == L"1")
+		if (choose == L"1" && sizeSt > 0)
 		{
 
 		}
-		else if (choose == L"2")
+		else if (choose == L"2" && sizeSt > 0)
 		{
 			ShowStorage();
 		}
@@ -112,7 +112,7 @@ void SuperAdminMenu()
 		}
 		else if (choose == L"7")
 		{
-
+			ChangeAccounts();
 		}
 		else if (choose == L"8")
 		{
