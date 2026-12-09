@@ -31,6 +31,8 @@ void ChangeAccounts();
 
 void CreateNewAccount();
 
+void ChangePass();
+
 void CreateSet();
 
 bool CheckLogin(const std::wstring& login);

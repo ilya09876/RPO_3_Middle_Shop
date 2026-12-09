@@ -43,7 +43,27 @@ void ShowUsers(int mode)
 					<< passArr[i] << L"\t\t\t" << statusArr[i] << L"\t\t" << awardArr[i] << L"\t\t" << fineArr[i] << L"\n";
 			}
 		}
-		system("pause");
+	}
+
+	if (mode == 1)
+	{
+		system("cls");
+
+		std::wcout << L"ID\t" << L"Логин" << std::left << std::setw(maxLogin) << L"\t\t\tПароль" << L"\t\tРоль" << L"\t\tПродажи" << L"\t\tШтрафы" << L"\n\n";
+		for (size_t i = 0; i < userSize; i++)
+		{
+			if (statusArr[i] == L"SuperAdmin")
+			{
+				std::wcout << userIdArr[i] << L"\t" << std::left << std::setw(maxLogin) << loginArr[i] << L"\t\t"
+					<< passArr[i] << L"\t\t\t" << statusArr[i] << L"\t" << awardArr[i] << L"\t\t" << fineArr[i] << L"\n";
+			}
+
+			else
+			{
+				std::wcout << userIdArr[i] << L"\t" << std::left << std::setw(maxLogin) << loginArr[i] << L"\t\t"
+					<< passArr[i] << L"\t\t\t" << statusArr[i] << L"\t\t" << awardArr[i] << L"\t\t" << fineArr[i] << L"\n";
+			}
+		}
 	}
 }
 
@@ -77,10 +97,11 @@ void ChangeAccounts()
 		else if (choose == L"2")
 		{
 			ShowUsers();
+			system("pause");
 		}
 		else if (choose == L"3")
 		{
-
+			ChangePass();
 		}
 		else if (choose == L"4")
 		{
@@ -121,7 +142,7 @@ void CreateNewAccount()
 			if (chooseLogin == L"exit" || chooseLogin == L"Exit")
 			{
 				std::wcout << L"Отмена созания учётной записи\n\n";
-				system("cls");
+				system("pause");
 				return;
 			}
 			if (CheckLogin(chooseLogin))
@@ -142,7 +163,7 @@ void CreateNewAccount()
 			if (choosePass == L"exit" || choosePass == L"Exit")
 			{
 				std::wcout << L"Отмена созания учётной записи\n\n";
-				system("cls");
+				system("pause");
 				return;
 			}
 			if (CheckLogin(choosePass))
@@ -166,7 +187,7 @@ void CreateNewAccount()
 			if (choose == L"exit" || choose == L"Exit")
 			{
 				std::wcout << L"Отмена созания учётной записи\n\n";
-				system("cls");
+				system("pause");
 				return;
 			}
 
@@ -249,6 +270,61 @@ void CreateNewAccount()
 				Err();
 			}
 		}
+	}
+}
+
+void ChangePass()
+{
+	std::wstring chooseId, choose, currentPass, newPass, verifyPass;
+	int id = 0;
+
+	while (true)
+	{
+		if (currentStatus == L"SuperAdmin")
+		{
+			ShowUsers();
+		}
+
+		else if (currentStatus == L"Admin")
+		{
+			ShowUsers(1);
+		}
+
+		else
+		{
+			std::wcerr << L"\n\n_CHANGE_PASS_ACCESS_ERROR_\n\n";
+		}
+
+		std::wcout << L"Введите ID нового пользователя или \"exit\" для выхода: ";
+		Getline(chooseId);
+		if (chooseId == L"exit" || chooseId == L"Exit")
+		{
+			std::wcout << L"Отмена изменения пароля\n\n";
+			system("pause");
+			return;
+		}
+
+		if (currentStatus == L"SuperAdmin" && IsNumber(chooseId))
+		{
+			id = std::stoi(chooseId);
+			if (id < 0 || id > userSize - 1)
+			{
+				Err();
+				continue;
+			}
+		}
+
+		else if (currentStatus == L"Admin" && IsNumber(chooseId))
+		{
+			id = std::stoi(chooseId);
+			if (id < 1 || id > userSize - 1)
+			{
+				Err();
+				continue;
+			}
+		}
+
+
 	}
 }
 
