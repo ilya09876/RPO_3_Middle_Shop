@@ -80,7 +80,6 @@ void ShowStorage(int mode)
 			std::wcout << idArr[i] << L"\t" << std::fixed << std::left << std::setw(40) << nameArr[i] << L"\t" << countArr[i] << L"\t" << std::setprecision(2) << priceArr[i] << L"\n";
 		}
 		std::wcout << L"\n\n";
-		system("pause");
 	}
 
 	else if (mode == 1)
