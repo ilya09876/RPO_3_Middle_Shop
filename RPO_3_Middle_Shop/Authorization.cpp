@@ -1,4 +1,11 @@
+#ifndef _AUTHORIZATION_CPP_
+#define _AUTHORIZATION_CPP_
+
+
+
+
 #include "Authorization.hpp"
+#include "Sellings.hpp"
 
 void Start()
 {
@@ -89,7 +96,7 @@ void SuperAdminMenu()
 
 		if (choose == L"1" && sizeSt > 0)
 		{
-
+			Selling();
 		}
 		else if (choose == L"2" && sizeSt > 0)
 		{
@@ -130,3 +137,5 @@ void SuperAdminMenu()
 		}
 	}
 }
+
+#endif // !_AUTHORIZATION_CPP_
